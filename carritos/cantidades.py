@@ -27,7 +27,7 @@ UNIDADES = {
 PEQUENAS = {
     "cda", "cdas", "cdita", "cditas", "cucharada", "cucharadas", "cucharadita", "cucharaditas",
     "pizca", "pizcas", "taza", "tazas", "chorrito", "ramita", "ramitas", "rama", "ramas",
-    "hoja", "hojas", "manojo", "gota", "gotas", "al", "c",
+    "hoja", "hojas", "manojo", "gota", "gotas", "al", "c", "pellizco", "pellizcos",
 }
 
 # Gramos por pieza aproximados, para cuando la receta pide piezas y la tienda vende por peso
@@ -39,7 +39,8 @@ PESO_PIEZA_G = {
     "calabacita": 200, "pimiento": 180, "pepino": 250, "platano": 150, "manzana": 200,
 }
 
-LIQUIDOS = ("leche", "crema", "caldo", "agua", "aceite", "jugo", "vinagre", "vino", "salsa")
+LIQUIDOS = ("leche", "crema", "caldo", "agua", "aceite", "jugo", "vinagre", "vino", "salsa", "bebida",
+            "brandy", "licor", "ron", "tequila", "cerveza")
 
 
 @dataclass

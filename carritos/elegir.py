@@ -15,7 +15,8 @@ candidatos.json (lo llena el agente que buscó en cada sitio, ver skill buscar-t
       "tienda": "Sumesa Oaxaca", "app": "uber-eats",
       "eta_min": 17,                       # minutos hasta que llega (o hasta la hora programada)
       "espera_min": 0,                     # si está cerrada: minutos hasta que abre
-      "envio": 0, "cuotas": 170,           # envío + servicio + propina sugerida
+      "envio": 0, "cuotas": 0,             # envío y cuotas fijas
+      "cuota_pct": 0.12, "propina": 25,    # servicio en % del subtotal (Uber) y propina
       "minimo": 0,                         # compra mínima, si la hay
       "precios": {"papa": 49.9, "bistec de res": 287.2, ...},  # solo lo que SÍ tiene
       "sustituciones": ["queso azul -> gorgonzola"]             # opcional
@@ -54,7 +55,13 @@ def _opcion(cands: list[dict], lista: list[str], modo: str) -> dict[str, Any]:
             asignacion[item] = t
             productos += p
     usadas = [c for c in cands if c["tienda"] in asignacion.values()] or cands[:1]
-    fees = sum(float(c.get("envio", 0)) + float(c.get("cuotas", 0)) for c in usadas)
+    fees = 0.0
+    for c in usadas:
+        sub_c = sum(c["precios"][i] for i, t in asignacion.items() if t == c["tienda"])
+        # "cuota_pct" (servicio de Uber ~12 %) y "propina" se calculan sobre lo que de verdad
+        # se compra en esa tienda; "cuotas" es un fijo.
+        fees += (float(c.get("envio", 0)) + float(c.get("cuotas", 0))
+                 + float(c.get("cuota_pct", 0)) * sub_c + float(c.get("propina", 0)))
     # compra mínima: si no se llega, se paga la diferencia (aprox) para no quedar corto
     for c in usadas:
         sub = sum(c["precios"][i] for i, t in asignacion.items() if t == c["tienda"])

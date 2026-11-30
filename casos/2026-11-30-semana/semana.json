@@ -1,0 +1,25 @@
+{
+  "hoy": "2026-11-29",
+  "entregas": ["2026-11-30", "2026-12-03"],
+  "items": [
+    {"nombre": "plátano", "cocinar": "2026-11-30", "cantidad": "3 pz"},
+    {"nombre": "bebida de avena sin lácteos", "cocinar": "2026-11-30", "cantidad": "1 L"},
+    {"nombre": "aceite de oliva extra virgen", "cocinar": "2026-11-30", "cantidad": "500 ml"},
+    {"nombre": "papa", "cocinar": "2026-12-01", "cantidad": "700 g"},
+    {"nombre": "cebolla", "cocinar": "2026-12-01", "cantidad": "600 g"},
+    {"nombre": "mantequilla sin sal", "cocinar": "2026-12-01", "cantidad": "225 g"},
+    {"nombre": "zanahoria", "cocinar": "2026-12-02", "cantidad": "120 g"},
+    {"nombre": "jamón serrano en dados", "cocinar": "2026-12-02", "cantidad": "100 g"},
+    {"nombre": "vinagre de manzana", "cocinar": "2026-12-02", "cantidad": "1 botella"},
+    {"nombre": "perejil fresco", "cocinar": "2026-12-02", "cantidad": "1 manojo"},
+    {"nombre": "chalota", "cocinar": "2026-12-02", "cantidad": "1 pz"},
+    {"nombre": "boletus secos", "cocinar": "2026-12-02", "cantidad": "25 g"},
+    {"nombre": "arroz carnaroli o arborio", "cocinar": "2026-12-02", "cantidad": "350 g"},
+    {"nombre": "vino blanco seco", "cocinar": "2026-12-02", "cantidad": "1 botella"},
+    {"nombre": "queso parmesano", "cocinar": "2026-12-02", "cantidad": "40 g"},
+    {"nombre": "filete de res", "cocinar": "2026-12-04", "cantidad": "600 g"},
+    {"nombre": "brandy", "cocinar": "2026-12-04", "cantidad": "botella chica"},
+    {"nombre": "queso gruyère", "cocinar": "2026-12-05", "cantidad": "80 g"},
+    {"nombre": "baguette", "cocinar": "2026-12-05", "cantidad": "1 pz"}
+  ]
+}

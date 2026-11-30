@@ -25,8 +25,8 @@ MARGEN_GRANEL = 0.15
 TOLERANCIA = 0.03
 UMBRAL_PARECIDO = 0.35
 
-OK, JUSTO, FALTA, NO_ESTA, SIN_VERIFICAR, BASICO, YA_TIENES = (
-    "OK", "JUSTO", "FALTA", "NO_ESTA", "SIN_VERIFICAR", "BASICO", "YA_TIENES",
+OK, JUSTO, FALTA, NO_ESTA, SIN_VERIFICAR, BASICO, YA_TIENES, OTRO_PEDIDO = (
+    "OK", "JUSTO", "FALTA", "NO_ESTA", "SIN_VERIFICAR", "BASICO", "YA_TIENES", "OTRO_PEDIDO",
 )
 
 
@@ -209,6 +209,10 @@ def revisar(caso: dict, recibo: Optional[list[dict]] = None) -> dict[str, Any]:
         for k, n in nec.items():
             if parecido(t, n.nombre) >= 0.6:
                 aportes[k].append(Aporte("ya_tienes", t, []))
+    for t in caso.get("otro_pedido", []):  # va en otra entrega (p. ej. lo fresco del jueves)
+        for k, n in nec.items():
+            if parecido(t, n.nombre) >= 0.6:
+                aportes[k].append(Aporte("otro_pedido", t, []))
     for d in caso.get("despensa", []):
         cs = []
         if d.get("cantidad") is not None:
@@ -240,7 +244,7 @@ def revisar(caso: dict, recibo: Optional[list[dict]] = None) -> dict[str, Any]:
     filas = []
     for k, n in nec.items():
         filas.append(_evaluar(n, aportes[k], despues=recibo is not None))
-    orden = {NO_ESTA: 0, FALTA: 1, SIN_VERIFICAR: 2, JUSTO: 3, OK: 4, YA_TIENES: 5, BASICO: 6}
+    orden = {NO_ESTA: 0, FALTA: 1, SIN_VERIFICAR: 2, JUSTO: 3, OK: 4, OTRO_PEDIDO: 5, YA_TIENES: 6, BASICO: 7}
     filas.sort(key=lambda f: (orden.get(f["estado"], 9), f["ingrediente"]))
     problemas = [f for f in filas if f["estado"] in (NO_ESTA, FALTA)]
     return {
@@ -282,6 +286,10 @@ def _evaluar(n: Necesidad, aps: list[Aporte], despues: bool) -> dict[str, Any]:
     if not aps:
         fila.update(estado=NO_ESTA, nota="No está en el carrito ni en la despensa.")
         return fila
+    if all(a.origen == "otro_pedido" for a in aps):
+        fila.update(estado=OTRO_PEDIDO, nota="Va en otro pedido.")
+        return fila
+    aps = [a for a in aps if a.origen != "otro_pedido"] or aps
     if n.cantidad is None:
         origenes = {a.origen for a in aps}
         fila["estado"] = BASICO if origenes == {"basico"} else YA_TIENES if origenes <= {"ya_tienes", "basico", "despensa"} else OK
@@ -310,9 +318,11 @@ def _evaluar(n: Necesidad, aps: list[Aporte], despues: bool) -> dict[str, Any]:
     u = n.cantidad.unidad
     fila["tienes"] = str(Cantidad(round(total, 1), u))
     if total >= need * (1 - TOLERANCIA):
-        if granel and not despues and total < need * (1 + MARGEN_GRANEL):
+        extra = need * (1 + MARGEN_GRANEL) - total
+        if u == "pz":
+            extra = round(extra)  # medio chalote de margen no cuenta
+        if granel and not despues and extra >= 1:
             fila["estado"] = JUSTO
-            extra = need * (1 + MARGEN_GRANEL) - total
             fila["nota"] = (f"Producto a granel sin margen: las tiendas suelen surtir menos peso. "
                             f"Agrega ~{Cantidad(round(extra), u)}.")
         else:
@@ -327,7 +337,7 @@ def _evaluar(n: Necesidad, aps: list[Aporte], despues: bool) -> dict[str, Any]:
     return fila
 
 
-ICONO = {OK: "✅", JUSTO: "⚠️", FALTA: "❌", NO_ESTA: "❌", SIN_VERIFICAR: "❓", BASICO: "🧂", YA_TIENES: "🏠"}
+ICONO = {OTRO_PEDIDO: "📦", OK: "✅", JUSTO: "⚠️", FALTA: "❌", NO_ESTA: "❌", SIN_VERIFICAR: "❓", BASICO: "🧂", YA_TIENES: "🏠"}
 
 
 def texto(res: dict[str, Any]) -> str:

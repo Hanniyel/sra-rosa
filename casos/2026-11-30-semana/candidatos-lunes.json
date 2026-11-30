@@ -1,0 +1,103 @@
+{
+  "fuente": "Precios vistos en Chrome el domingo 29/11/2026 ~22:00 (Sumesa y Chedraui por Uber Eats, cerradas hasta las 7:00; Walmart sin sesión). Cuotas Uber estimadas (12 % + propina $25); envío Walmart estimado. Boletus secos no hay en ninguna: se usan hongos frescos 250 g. El gruyère se pasa al pedido del jueves (solo Sumesa lo tiene).",
+  "modo": "normal",
+  "lista": [
+    "plátano",
+    "bebida de avena",
+    "aceite de oliva EV",
+    "papa",
+    "cebolla",
+    "mantequilla sin sal",
+    "zanahoria",
+    "jamón serrano",
+    "vinagre de manzana",
+    "perejil",
+    "chalota",
+    "hongos (por boletus)",
+    "arroz arborio",
+    "vino blanco",
+    "parmesano",
+    "brandy"
+  ],
+  "candidatos": [
+    {
+      "tienda": "Sumesa Oaxaca",
+      "app": "uber-eats",
+      "eta_min": 20,
+      "envio": 0,
+      "cuotas": 0,
+      "precios": {
+        "plátano": 16.29,
+        "bebida de avena": 47.5,
+        "aceite de oliva EV": 125.0,
+        "papa": 54.48,
+        "cebolla": 44.91,
+        "mantequilla sin sal": 72.0,
+        "zanahoria": 3.7,
+        "jamón serrano": 113.5,
+        "vinagre de manzana": 12.5,
+        "perejil": 11.9,
+        "chalota": 69.9,
+        "hongos (por boletus)": 36.5,
+        "arroz arborio": 53.99,
+        "vino blanco": 89.0,
+        "parmesano": 63.1,
+        "brandy": 249.0
+      },
+      "cuota_pct": 0.12,
+      "propina": 25
+    },
+    {
+      "tienda": "Chedraui Supercito Selecto",
+      "app": "uber-eats",
+      "eta_min": 20,
+      "envio": 29,
+      "cuotas": 0,
+      "precios": {
+        "plátano": 13.14,
+        "bebida de avena": 45.0,
+        "aceite de oliva EV": 147.0,
+        "papa": 41.32,
+        "cebolla": 28.26,
+        "mantequilla sin sal": 65.0,
+        "zanahoria": 3.28,
+        "jamón serrano": 109.0,
+        "vinagre de manzana": 14.5,
+        "perejil": 9.9,
+        "chalota": 5.72,
+        "hongos (por boletus)": 37.9,
+        "arroz arborio": 64.0,
+        "vino blanco": 38.5,
+        "parmesano": 45.0,
+        "brandy": 130.2
+      },
+      "sustituciones": [],
+      "cuota_pct": 0.12,
+      "propina": 25
+    },
+    {
+      "tienda": "Walmart",
+      "app": "walmart",
+      "eta_min": 600,
+      "envio": 49,
+      "cuotas": 0,
+      "precios": {
+        "plátano": 10.8,
+        "bebida de avena": 45.0,
+        "aceite de oliva EV": 105.0,
+        "papa": 37.6,
+        "cebolla": 45.0,
+        "mantequilla sin sal": 55.0,
+        "zanahoria": 3.75,
+        "jamón serrano": 99.0,
+        "vinagre de manzana": 18.0,
+        "perejil": 16.9,
+        "hongos (por boletus)": 39.0,
+        "arroz arborio": 62.0,
+        "vino blanco": 85.0,
+        "parmesano": 39.0,
+        "brandy": 197.0
+      }
+    }
+  ]
+}

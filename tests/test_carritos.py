@@ -141,6 +141,8 @@ def test_tarjetas_lacomer():
 def test_tarjeta_uber_con_descuento():
     t = parse_tarjeta("- 11% | $239.00/kg $268.00 | Milanesa pulpa negra res (a granel)")
     assert t["precio_kg"] == 239 and t["producto"].startswith("Milanesa")
+    p = parse_tarjeta("2 por $85 | $45.00 | Nature's Heart · Bebida vegetal de avena sin azúcar (946 ml) | 946 ml")
+    assert p["precio"] == 45 and p["producto"].startswith("Nature")
 
 
 def test_lacomer_marca():
@@ -155,3 +157,25 @@ def test_comparacion_real_29_11():
     nor = elegir(d, "normal")["mejor"]
     assert "uber-eats" in urg["tiendas"][0] and urg["eta_min"] <= 30
     assert nor["costo_total"] <= urg["costo_total"]
+
+
+def test_frescura_semana():
+    from carritos.frescura import planear
+    d = json.loads((CASO.parent / "2026-11-30-semana" / "semana.json").read_text())
+    r = planear(d)
+    jueves = [i["nombre"] for i in r["entregas"]["2026-12-03"]]
+    assert "filete de res" in jueves and "baguette" in jueves
+    lunes = [i["nombre"] for i in r["entregas"]["2026-11-30"]]
+    assert "arroz carnaroli o arborio" in lunes and "queso gruyère" in lunes
+    # con una sola entrega, el filete llega 5 días antes: aviso de congelar
+    d["entregas"] = ["2026-11-30"]
+    r = planear(d)
+    assert any("filete" in a and "congél" in a for a in r["avisos"])
+
+
+def test_carrito_lunes_semana():
+    caso = json.loads((CASO.parent / "2026-11-30-semana" / "caso-lunes.json").read_text())
+    res = revisar(caso)
+    assert res["alcanza"]
+    assert _fila(res, "filete")["estado"] == "OTRO_PEDIDO"
+    assert _fila(res, "bebida")["estado"] == "OK"  # 946 ml de avena cubre 50 g de "bebida de soja"

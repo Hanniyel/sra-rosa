@@ -1,0 +1,49 @@
+{
+  "fuente": "Igual que candidatos-lunes. Filete 600 g +15 %. El gruyère va el jueves: solo Sumesa lo tiene y aguanta hasta el sábado.",
+  "modo": "normal",
+  "lista": [
+    "filete de res",
+    "baguette",
+    "gruyère"
+  ],
+  "candidatos": [
+    {
+      "tienda": "Sumesa Oaxaca",
+      "app": "uber-eats",
+      "eta_min": 20,
+      "envio": 0,
+      "cuotas": 0,
+      "precios": {
+        "filete de res": 434.01,
+        "baguette": 45.0,
+        "gruyère": 134.5
+      },
+      "cuota_pct": 0.12,
+      "propina": 25
+    },
+    {
+      "tienda": "Chedraui Supercito Selecto",
+      "app": "uber-eats",
+      "eta_min": 20,
+      "envio": 29,
+      "cuotas": 0,
+      "precios": {
+        "filete de res": 382.26,
+        "baguette": 35.0
+      },
+      "cuota_pct": 0.12,
+      "propina": 25
+    },
+    {
+      "tienda": "Walmart",
+      "app": "walmart",
+      "eta_min": 600,
+      "envio": 49,
+      "cuotas": 0,
+      "precios": {
+        "filete de res": 375.36,
+        "baguette": 32.0
+      }
+    }
+  ]
+}

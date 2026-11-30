@@ -1,0 +1,442 @@
+{
+  "descripcion": "Pedido del lunes 30/11 en Chedraui Supercito Selecto (Uber Eats) para el menú de la semana. Lo fresco del viernes y sábado va en otro pedido el jueves.",
+  "recetas": [
+    {
+      "id": "r175393",
+      "nombre": "Tortitas de avena y plátano (Eva)",
+      "porciones": 4,
+      "porciones_objetivo": 4,
+      "ingredientes": [
+        {
+          "nombre": "plátano",
+          "cantidad": "1"
+        },
+        {
+          "nombre": "huevo",
+          "cantidad": "1"
+        },
+        {
+          "nombre": "de copos de avena",
+          "cantidad": "2 cucharadas"
+        },
+        {
+          "nombre": "de harina integral",
+          "cantidad": "50 g"
+        },
+        {
+          "nombre": "de polvo de hornear",
+          "cantidad": "1 cucharadita"
+        },
+        {
+          "nombre": "de sal",
+          "cantidad": "1 pellizco"
+        },
+        {
+          "nombre": "de bebida de soja",
+          "cantidad": "50 g"
+        }
+      ]
+    },
+    {
+      "id": "r581071",
+      "nombre": "Pimientos dorados",
+      "porciones": 1,
+      "porciones_objetivo": 1,
+      "ingredientes": [
+        {
+          "nombre": "de aceite de oliva",
+          "cantidad": "25 g"
+        },
+        {
+          "nombre": "de pimientos variados",
+          "cantidad": "400 g"
+        }
+      ]
+    },
+    {
+      "id": "r34935",
+      "nombre": "Tortilla de patata en hojaldre",
+      "porciones": 8,
+      "porciones_objetivo": 8,
+      "ingredientes": [
+        {
+          "nombre": "de harina de trigo",
+          "cantidad": "200 g"
+        },
+        {
+          "nombre": "de mantequilla",
+          "cantidad": "200 g"
+        },
+        {
+          "nombre": "de agua",
+          "cantidad": "90 g"
+        },
+        {
+          "nombre": "de sal",
+          "cantidad": "0.5 cucharadita"
+        },
+        {
+          "nombre": "de cebolla",
+          "cantidad": "200 g"
+        },
+        {
+          "nombre": "de aceite",
+          "cantidad": "200 g"
+        },
+        {
+          "nombre": "de patatas",
+          "cantidad": "400 - 600 g"
+        },
+        {
+          "nombre": "huevos",
+          "cantidad": "6"
+        },
+        {
+          "nombre": "de sal",
+          "cantidad": "1 cucharadita"
+        }
+      ]
+    },
+    {
+      "id": "r121551",
+      "nombre": "Salmorejo sin gluten",
+      "porciones": 6,
+      "porciones_objetivo": 6,
+      "ingredientes": [
+        {
+          "nombre": "de aceite de oliva virgen extra",
+          "cantidad": "80 g"
+        },
+        {
+          "nombre": "huevos duros",
+          "cantidad": "4"
+        },
+        {
+          "nombre": "de jamón serrano en dados",
+          "cantidad": "100 g"
+        },
+        {
+          "nombre": "diente de ajo",
+          "cantidad": "1"
+        },
+        {
+          "nombre": "de tomates maduros",
+          "cantidad": "1000 g"
+        },
+        {
+          "nombre": "de zanahorias",
+          "cantidad": "120 g"
+        },
+        {
+          "nombre": "de sal",
+          "cantidad": "1 cucharadita"
+        },
+        {
+          "nombre": "de vinagre de manzana",
+          "cantidad": "10 g"
+        }
+      ]
+    },
+    {
+      "id": "r19597",
+      "nombre": "Risotto con boletus",
+      "porciones": 6,
+      "porciones_objetivo": 6,
+      "ingredientes": [
+        {
+          "nombre": "de perejil fresco",
+          "cantidad": "8 - 10 ramitas"
+        },
+        {
+          "nombre": "chalota",
+          "cantidad": "1"
+        },
+        {
+          "nombre": "de aceite de oliva virgen extra",
+          "cantidad": "40 g"
+        },
+        {
+          "nombre": "de boletus frescos",
+          "cantidad": "250 g"
+        },
+        {
+          "nombre": "de arroz carnaroli",
+          "cantidad": "350 g"
+        },
+        {
+          "nombre": "de vino blanco seco",
+          "cantidad": "100 g"
+        },
+        {
+          "nombre": "de agua",
+          "cantidad": "900 g"
+        },
+        {
+          "nombre": "pastilla de caldo de verduras",
+          "cantidad": "1"
+        },
+        {
+          "nombre": "de sal",
+          "cantidad": "1 cucharadita"
+        },
+        {
+          "nombre": "de mantequilla",
+          "cantidad": "20 g"
+        },
+        {
+          "nombre": "de queso parmesano rallado",
+          "cantidad": "40 g"
+        }
+      ]
+    },
+    {
+      "id": "r404869",
+      "nombre": "Filete a la pimienta",
+      "porciones": 4,
+      "porciones_objetivo": 4,
+      "ingredientes": [
+        {
+          "nombre": "de pimienta negra entera",
+          "cantidad": "15 g"
+        },
+        {
+          "nombre": "de filete de res",
+          "cantidad": "500 - 600 g"
+        },
+        {
+          "nombre": "de caldo de res",
+          "cantidad": "60 g"
+        },
+        {
+          "nombre": "de brandy",
+          "cantidad": "40 g"
+        },
+        {
+          "nombre": "de crema (min 30% de grasa)",
+          "cantidad": "60 g"
+        },
+        {
+          "nombre": "aceite de oliva",
+          "cantidad": "2 cdas"
+        },
+        {
+          "nombre": "de mantequilla sin sal",
+          "cantidad": "50 g"
+        },
+        {
+          "nombre": "de sal marina",
+          "cantidad": "1 pizca"
+        }
+      ]
+    },
+    {
+      "id": "r54500",
+      "nombre": "Sopa de cebolla",
+      "porciones": 6,
+      "porciones_objetivo": 6,
+      "ingredientes": [
+        {
+          "nombre": "de queso Gruyère",
+          "cantidad": "80 g"
+        },
+        {
+          "nombre": "de cebolla",
+          "cantidad": "500 g"
+        },
+        {
+          "nombre": "de aceite de oliva",
+          "cantidad": "30 g"
+        },
+        {
+          "nombre": "de mantequilla sin sal",
+          "cantidad": "20 g"
+        },
+        {
+          "nombre": "de sal fina",
+          "cantidad": "0.5 cdita"
+        },
+        {
+          "nombre": "de pimienta negra molida",
+          "cantidad": "2 pizcas"
+        },
+        {
+          "nombre": "de harina",
+          "cantidad": "2 cditas"
+        },
+        {
+          "nombre": "de agua",
+          "cantidad": "900 g"
+        },
+        {
+          "nombre": "cubo de caldo de pollo",
+          "cantidad": "1"
+        },
+        {
+          "nombre": "de baguette",
+          "cantidad": "12 rebanadas"
+        }
+      ]
+    }
+  ],
+  "carrito": {
+    "app": "uber-eats",
+    "tienda": "Chedraui Supercito Selecto",
+    "items": [
+      {
+        "producto": "Plátano tabasco",
+        "cantidad": 3,
+        "para": [
+          "plátano"
+        ],
+        "peso_por_articulo_kg": 0.2
+      },
+      {
+        "producto": "Nature's Heart · Bebida vegetal de avena sin azúcar, linaza (946 ml)",
+        "cantidad": 1,
+        "para": [
+          "bebida de soja"
+        ]
+      },
+      {
+        "producto": "Carbonell · Aceite de oliva extra virgen selección especial (500 ml)",
+        "cantidad": 1,
+        "para": [
+          "aceite de oliva",
+          "aceite de oliva virgen extra"
+        ]
+      },
+      {
+        "producto": "Papa blanca (unidad: 230 g aprox)",
+        "cantidad": 4,
+        "para": [
+          "patatas"
+        ],
+        "peso_por_articulo_kg": 0.23
+      },
+      {
+        "producto": "Cebolla blanca",
+        "cantidad": 3,
+        "para": [
+          "cebolla"
+        ],
+        "peso_por_articulo_kg": 0.27
+      },
+      {
+        "producto": "Gloria · Mantequilla pura de vaca sin sal (225 g)",
+        "cantidad": 1,
+        "para": [
+          "mantequilla",
+          "mantequilla sin sal"
+        ]
+      },
+      {
+        "producto": "Zanahoria",
+        "cantidad": 2,
+        "para": [
+          "zanahorias"
+        ],
+        "peso_por_articulo_kg": 0.11
+      },
+      {
+        "producto": "Casademont · Jamón serrano en rebanadas (100 g)",
+        "cantidad": 1,
+        "para": [
+          "jamón serrano en dados"
+        ]
+      },
+      {
+        "producto": "Chedraui · Vinagre, manzana (1,1 L)",
+        "cantidad": 1,
+        "para": [
+          "vinagre de manzana"
+        ]
+      },
+      {
+        "producto": "Perejil Liso Rollo",
+        "cantidad": 1,
+        "para": [
+          "perejil fresco"
+        ]
+      },
+      {
+        "producto": "Chalot (a granel)",
+        "cantidad": 1,
+        "para": [
+          "chalota"
+        ],
+        "peso_por_articulo_kg": 0.1
+      },
+      {
+        "producto": "Monteblanco · Champiñón baby fresco (250 g)",
+        "cantidad": 1,
+        "para": [
+          "boletus frescos"
+        ]
+      },
+      {
+        "producto": "Santina · Arroz gourmet arborio (500 g)",
+        "cantidad": 1,
+        "para": [
+          "arroz carnaroli"
+        ]
+      },
+      {
+        "producto": "Valle Redondo · California vino blanco (946 ml)",
+        "cantidad": 1,
+        "para": [
+          "vino blanco seco"
+        ]
+      },
+      {
+        "producto": "Selecto · Queso parmesano en polvo (85 g)",
+        "cantidad": 1,
+        "para": [
+          "queso parmesano rallado"
+        ]
+      },
+      {
+        "producto": "Presidente · Brandy clásico (900 ml)",
+        "cantidad": 1,
+        "para": [
+          "brandy"
+        ]
+      }
+    ]
+  },
+  "basicos": [
+    "agua",
+    "sal",
+    "pimienta",
+    "aceite"
+  ],
+  "ya_tienes": [
+    "huevo",
+    "huevos",
+    "huevos duros",
+    "harina de trigo",
+    "harina integral",
+    "harina",
+    "copos de avena",
+    "polvo de hornear",
+    "pimientos variados",
+    "tomates maduros",
+    "diente de ajo",
+    "pimienta negra entera",
+    "caldo de res",
+    "crema",
+    "pastilla de caldo",
+    "cubo de caldo de pollo"
+  ],
+  "despensa": [
+    {
+      "nombre": "mantequilla sin sal",
+      "cantidad": 160,
+      "unidad": "g"
+    }
+  ],
+  "otro_pedido": [
+    "filete de res",
+    "queso gruyère",
+    "baguette"
+  ]
+}
