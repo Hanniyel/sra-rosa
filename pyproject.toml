@@ -1,0 +1,10 @@
+[project]
+name = "sra-rosa"
+version = "0.1.0"
+description = "De recetas de Cookidoo a carritos de súper en CDMX: elegir tienda y revisar cantidades"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

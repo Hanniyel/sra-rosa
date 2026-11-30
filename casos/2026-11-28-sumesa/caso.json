@@ -1,0 +1,307 @@
+{
+  "descripcion": "Pedido Uber Eats Sumesa Oaxaca (Roma Nte.) del 2026-11-28 para puré, carne en su jugo y galletas.",
+  "recetas": [
+    {
+      "id": "r54447",
+      "nombre": "Puré de papas",
+      "porciones": 4,
+      "porciones_objetivo": 4,
+      "ingredientes": [
+        {
+          "nombre": "de papas harinosas",
+          "cantidad": "1000 g"
+        },
+        {
+          "nombre": "de sal fina",
+          "cantidad": "1 cdita"
+        },
+        {
+          "nombre": "de leche",
+          "cantidad": "350 g"
+        },
+        {
+          "nombre": "de mantequilla sin sal",
+          "cantidad": "30 g"
+        },
+        {
+          "nombre": "de nuez moscada en polvo",
+          "cantidad": "1 - 2 pizcas"
+        }
+      ]
+    },
+    {
+      "id": "r44325",
+      "nombre": "Carne en su jugo, estilo Jalisco",
+      "porciones": 6,
+      "porciones_objetivo": 6,
+      "ingredientes": [
+        {
+          "nombre": "de cebolla",
+          "cantidad": "80 g"
+        },
+        {
+          "nombre": "diente de ajo",
+          "cantidad": "1"
+        },
+        {
+          "nombre": "chiles serranos",
+          "cantidad": "2"
+        },
+        {
+          "nombre": "de tomate verde",
+          "cantidad": "400 g"
+        },
+        {
+          "nombre": "de cilantro fresco",
+          "cantidad": "1 rama"
+        },
+        {
+          "nombre": "cubo de caldo",
+          "cantidad": "1"
+        },
+        {
+          "nombre": "de sal",
+          "cantidad": "1 cucharada"
+        },
+        {
+          "nombre": "de pimienta negra molida",
+          "cantidad": "1 pizca"
+        },
+        {
+          "nombre": "de aceite",
+          "cantidad": "40 g"
+        },
+        {
+          "nombre": "de tocino ahumado rebanado",
+          "cantidad": "100 g"
+        },
+        {
+          "nombre": "de bistec de res",
+          "cantidad": "800 g"
+        }
+      ]
+    },
+    {
+      "id": "r819591",
+      "nombre": "Árboles de navidad de galleta",
+      "porciones": 4,
+      "porciones_objetivo": 4,
+      "ingredientes": [
+        {
+          "nombre": "de almendra entera",
+          "cantidad": "100 g"
+        },
+        {
+          "nombre": "de azúcar",
+          "cantidad": "100 g"
+        },
+        {
+          "nombre": "de mantequilla",
+          "cantidad": "80 g"
+        },
+        {
+          "nombre": "azúcar avainillada casera",
+          "cantidad": "1 cdita"
+        },
+        {
+          "nombre": "de harina de trigo",
+          "cantidad": "200 g"
+        },
+        {
+          "nombre": "de crema para batir (30-40% grasa)",
+          "cantidad": "20 g"
+        },
+        {
+          "nombre": "huevo",
+          "cantidad": "1"
+        },
+        {
+          "nombre": "sal",
+          "cantidad": "1 pizca"
+        },
+        {
+          "nombre": "de colorante vegetal comestible, verde",
+          "cantidad": "3 - 4 gotas"
+        },
+        {
+          "nombre": "de colorante narual, verde",
+          "cantidad": "3 - 5 gotas"
+        },
+        {
+          "nombre": "de azúcar glass",
+          "cantidad": "10 g"
+        }
+      ]
+    }
+  ],
+  "carrito": {
+    "app": "uber-eats",
+    "tienda": "Sumesa Oaxaca",
+    "items": [
+      {
+        "producto": "Don Simon · Caldo de verduras naturales (1 kg)",
+        "cantidad": 1,
+        "para": [
+          "extra"
+        ]
+      },
+      {
+        "producto": "Knorr · Caldo de vegetales, res (8 x 10,5 g)",
+        "cantidad": 1,
+        "para": [
+          "cubo de caldo"
+        ]
+      },
+      {
+        "producto": "Bistec de aguayón selecto",
+        "cantidad": 4,
+        "para": [
+          "bistec de res"
+        ],
+        "peso_por_articulo_kg": 0.2
+      },
+      {
+        "producto": "Malla diente de ajo",
+        "cantidad": 1,
+        "para": [
+          "diente de ajo"
+        ]
+      },
+      {
+        "producto": "Tomate verde",
+        "cantidad": 8,
+        "para": [
+          "tomate verde"
+        ],
+        "peso_por_articulo_kg": 0.05
+      },
+      {
+        "producto": "Chile serrano (a granel)",
+        "cantidad": 3,
+        "para": [
+          "chiles serranos"
+        ],
+        "peso_por_articulo_kg": 0.01
+      },
+      {
+        "producto": "Manojo de cilantro",
+        "cantidad": 1,
+        "para": [
+          "cilantro fresco"
+        ]
+      },
+      {
+        "producto": "Cebolla blanca (unidad: 300 g aprox)",
+        "cantidad": 1,
+        "para": [
+          "cebolla"
+        ],
+        "peso_por_articulo_kg": 0.3
+      },
+      {
+        "producto": "FUD · Tocino ahumado rebanado (250 g)",
+        "cantidad": 1,
+        "para": [
+          "tocino ahumado rebanado"
+        ]
+      },
+      {
+        "producto": "Papa russet imp.",
+        "cantidad": 4,
+        "para": [
+          "papas harinosas"
+        ],
+        "peso_por_articulo_kg": 0.25
+      },
+      {
+        "producto": "Golden Hills · Nuez moscada molida (73 g)",
+        "cantidad": 1,
+        "para": [
+          "nuez moscada en polvo"
+        ]
+      },
+      {
+        "producto": "Santa Clara · Leche entera (1 L)",
+        "cantidad": 1,
+        "para": [
+          "leche"
+        ]
+      },
+      {
+        "producto": "Lala · Mantequilla sin sal (225 g)",
+        "cantidad": 1,
+        "para": [
+          "mantequilla sin sal",
+          "mantequilla"
+        ]
+      },
+      {
+        "producto": "San Juan · Huevos blancos selectos (18 un)",
+        "cantidad": 1,
+        "para": [
+          "huevo"
+        ]
+      },
+      {
+        "producto": "San Lazaro · Almendra (100 g)",
+        "cantidad": 1,
+        "para": [
+          "almendra entera"
+        ]
+      },
+      {
+        "producto": "Lyncott · Crema para batir (500 ml)",
+        "cantidad": 1,
+        "para": [
+          "crema para batir (30-40% grasa)"
+        ]
+      },
+      {
+        "producto": "Duche · Especial chef colorantes para alimentos en gel (6 x 28,35 g)",
+        "cantidad": 1,
+        "para": [
+          "colorante vegetal comestible, verde",
+          "colorante narual, verde"
+        ]
+      },
+      {
+        "producto": "Molina · Extracto natural de vainilla (120 g)",
+        "cantidad": 1,
+        "para": [
+          "azúcar avainillada casera"
+        ]
+      },
+      {
+        "producto": "Golden Hills · Azúcar glass (500 g)",
+        "cantidad": 1,
+        "para": [
+          "azúcar glass"
+        ]
+      },
+      {
+        "producto": "Golden Hills · Azúcar estándar (1 kg)",
+        "cantidad": 1,
+        "para": [
+          "azúcar"
+        ]
+      },
+      {
+        "producto": "La Fina · Sal natural yodada fluorurada (1 kg)",
+        "cantidad": 1,
+        "para": [
+          "sal"
+        ]
+      }
+    ]
+  },
+  "basicos": [
+    "aceite",
+    "pimienta",
+    "agua"
+  ],
+  "ya_tienes": [
+    "harina de trigo",
+    "polvo para hornear"
+  ],
+  "despensa": []
+}

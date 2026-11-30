@@ -1,0 +1,94 @@
+{
+  "fuente": "Recibo de Uber Eats, 28/11/2026. Total cobrado MXN 1,456.54 (subtotal artículos 1,260.81 vs 1,456.84 estimado al pedir).",
+  "items": [
+    {
+      "producto": "Don Simon · Caldo de verduras naturales (1 kg)",
+      "cantidad": 1
+    },
+    {
+      "producto": "Knorr · Caldo de vegetales, res (8 x 10,5 g)",
+      "cantidad": 1
+    },
+    {
+      "producto": "Bistec de aguayón selecto",
+      "cantidad": 1,
+      "peso_final_kg": 0.29
+    },
+    {
+      "producto": "Malla diente de ajo",
+      "cantidad": 1
+    },
+    {
+      "producto": "Tomate verde",
+      "cantidad": 1,
+      "peso_final_kg": 0.36
+    },
+    {
+      "producto": "Chile serrano (a granel)",
+      "cantidad": 1,
+      "peso_final_kg": 0.1
+    },
+    {
+      "producto": "Manojo de cilantro",
+      "cantidad": 1
+    },
+    {
+      "producto": "Cebolla blanca (unidad: 300 g aprox)",
+      "cantidad": 1,
+      "peso_final_kg": 0.28
+    },
+    {
+      "producto": "FUD · Tocino ahumado rebanado (250 g)",
+      "cantidad": 1
+    },
+    {
+      "producto": "Papa russet imp.",
+      "cantidad": 1,
+      "peso_final_kg": 0.7
+    },
+    {
+      "producto": "Golden Hills · Nuez moscada molida (73 g)",
+      "cantidad": 1
+    },
+    {
+      "producto": "Santa Clara · Leche entera (1 L)",
+      "cantidad": 1
+    },
+    {
+      "producto": "Lala · Mantequilla sin sal (225 g)",
+      "cantidad": 1
+    },
+    {
+      "producto": "San Juan · Huevos blancos selectos (18 un)",
+      "cantidad": 1
+    },
+    {
+      "producto": "San Lazaro · Almendra (100 g)",
+      "cantidad": 1
+    },
+    {
+      "producto": "Lyncott · Crema para batir (500 ml)",
+      "cantidad": 1
+    },
+    {
+      "producto": "Duche · Especial chef colorantes para alimentos en gel (6 x 28,35 g)",
+      "cantidad": 1
+    },
+    {
+      "producto": "Molina · Extracto natural de vainilla (120 g)",
+      "cantidad": 1
+    },
+    {
+      "producto": "Golden Hills · Azúcar glass (500 g)",
+      "cantidad": 1
+    },
+    {
+      "producto": "Golden Hills · Azúcar estándar (1 kg)",
+      "cantidad": 1
+    },
+    {
+      "producto": "La Fina · Sal natural yodada fluorurada (1 kg)",
+      "cantidad": 1
+    }
+  ]
+}
