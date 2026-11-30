@@ -2,15 +2,40 @@
   "direccion": "ver config/local.json (no se sube a GitHub)",
   "nota": "Tiendas conocidas cerca de la dirección. eta_tipica en minutos (Uber, nov 2026). Actualiza cuando encuentres más.",
   "tiendas": [
-    {"nombre": "Sumesa Oaxaca (Roma Nte.)", "app": "uber-eats", "url": "https://www.ubereats.com/mx/store/sumesa-oaxaca/rnEFh2orXgSzH3p73nKkXA", "eta_tipica": 15,
-     "notas": "Surtido amplio (36 artículos de recetas sin faltantes). Surte carne y verdura a granel con MENOS peso (28/11: bistec 36 %, papa 70 %). Tiene queso azul, kabocha, castilla entera de 4-6 kg."},
-    {"nombre": "Chedraui Supercito Selecto Galerías Polanco", "app": "uber-eats", "url": "https://www.ubereats.com/mx/store/chedraui-supercito-selecto-galerias-polanco/z-oLM67vUjS5jcMAZqfdpQ", "eta_tipica": 18,
-     "notas": "Tiene queso azul (Port Bleu) y queso de cabra. No tiene calabaza de castilla."},
-    {"nombre": "Chedraui Buen Tono", "app": "uber-eats", "url": "https://www.ubereats.com/mx/store/chedraui-buen-tono/OCNCrCG2VkW1g1MiKOWIUA", "eta_tipica": 25,
-     "notas": "Sin queso azul (27/11)."},
-    {"nombre": "La Comer Lago Alberto", "app": "lacomer", "url": "https://www.lacomer.com.mx", "eta_tipica": 240,
-     "notas": "Vende calabaza de castilla por kilo y tiene campo de Observaciones. Felipe tiene que iniciar sesión."},
-    {"nombre": "Walmart Súper", "app": "walmart", "url": "https://super.walmart.com.mx", "eta_tipica": 180,
-     "notas": "Sin calabaza de castilla (27/11). Extractor sin verificar."}
+    {
+      "nombre": "Sumesa Oaxaca (Roma Nte.)",
+      "app": "uber-eats",
+      "url": "https://www.ubereats.com/mx/store/sumesa-oaxaca/rnEFh2orXgSzH3p73nKkXA",
+      "eta_tipica": 15,
+      "notas": "Surtido amplio (36 artículos de recetas sin faltantes). Surte carne y verdura a granel con MENOS peso (28/11: bistec 36 %, papa 70 %). Tiene queso azul, kabocha, castilla entera de 4-6 kg."
+    },
+    {
+      "nombre": "Chedraui Supercito Selecto Galerías Polanco",
+      "app": "uber-eats",
+      "url": "https://www.ubereats.com/mx/store/chedraui-supercito-selecto-galerias-polanco/z-oLM67vUjS5jcMAZqfdpQ",
+      "eta_tipica": 18,
+      "notas": "Tiene queso azul (Port Bleu) y queso de cabra. No tiene calabaza de castilla. Cierra ~21:45, abre 7:00 (29/11). Precios bajos en carne (bistec pulpa negra $257/kg)."
+    },
+    {
+      "nombre": "Chedraui Buen Tono",
+      "app": "uber-eats",
+      "url": "https://www.ubereats.com/mx/store/chedraui-buen-tono/OCNCrCG2VkW1g1MiKOWIUA",
+      "eta_tipica": 25,
+      "notas": "Sin queso azul (27/11)."
+    },
+    {
+      "nombre": "La Comer Lago Alberto",
+      "app": "lacomer",
+      "url": "https://www.lacomer.com.mx",
+      "eta_tipica": 240,
+      "notas": "Vende calabaza de castilla por kilo y tiene campo de Observaciones. Felipe tiene que iniciar sesión. Búsqueda por URL con succId=400 (ver skill). Mismos precios que Sumesa."
+    },
+    {
+      "nombre": "Walmart Súper",
+      "app": "walmart",
+      "url": "https://www.walmart.com.mx",
+      "eta_tipica": 600,
+      "notas": "Sin calabaza de castilla (27/11). Sin sesión: tienda por omisión. Entrega típica 'mañana 7am' si se pide de noche. Tiene queso azul Port Bleu $69."
+    }
   ]
 }

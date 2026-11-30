@@ -14,6 +14,7 @@ candidatos.json (lo llena el agente que buscó en cada sitio, ver skill buscar-t
     {
       "tienda": "Sumesa Oaxaca", "app": "uber-eats",
       "eta_min": 17,                       # minutos hasta que llega (o hasta la hora programada)
+      "espera_min": 0,                     # si está cerrada: minutos hasta que abre
       "envio": 0, "cuotas": 170,           # envío + servicio + propina sugerida
       "minimo": 0,                         # compra mínima, si la hay
       "precios": {"papa": 49.9, "bistec de res": 287.2, ...},  # solo lo que SÍ tiene
@@ -59,7 +60,8 @@ def _opcion(cands: list[dict], lista: list[str], modo: str) -> dict[str, Any]:
         sub = sum(c["precios"][i] for i, t in asignacion.items() if t == c["tienda"])
         if c.get("minimo") and sub < c["minimo"]:
             fees += c["minimo"] - sub
-    eta = max(float(c.get("eta_min", 60)) for c in usadas)
+    # "espera_min": minutos hasta que abre la tienda (Uber: "Abre a las 7:00 a.m.")
+    eta = max(float(c.get("eta_min", 60)) + float(c.get("espera_min", 0)) for c in usadas)
     faltan = [i for i in lista if i not in asignacion]
     sust = [s for c in usadas for s in c.get("sustituciones", [])]
     costo = productos + fees

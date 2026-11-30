@@ -1,0 +1,88 @@
+{
+  "fuente": "Precios reales vistos en Chrome el 29/11/2026 por la noche. Cuotas de Uber estimadas (12 % + propina 25), envíos de Walmart/La Comer estimados. Cantidades con +15 % en lo que va a granel.",
+  "modo": "urgente",
+  "lista": [
+    "bistec de res",
+    "papa",
+    "queso azul"
+  ],
+  "necesito": {
+    "bistec de res": "800 g",
+    "papa": "1 kg",
+    "queso azul": "100 g"
+  },
+  "candidatos": [
+    {
+      "tienda": "Sumesa Oaxaca",
+      "app": "uber-eats",
+      "eta_min": 15,
+      "envio": 0,
+      "cuotas": 81.23,
+      "precios": {
+        "bistec de res": 348.16,
+        "papa": 62.4,
+        "queso azul": 58.0
+      },
+      "elegidos": {
+        "bistec de res": "Bistec de aguayon ternera (~1.02 kg, paquete)",
+        "papa": "Papa russet imp. x5",
+        "queso azul": "Mammen Cheese danablu 100 g"
+      }
+    },
+    {
+      "tienda": "Chedraui Supercito Selecto Polanco",
+      "app": "uber-eats",
+      "eta_min": 18,
+      "envio": 29,
+      "cuotas": 67.85,
+      "precios": {
+        "bistec de res": 236.44,
+        "papa": 51.65,
+        "queso azul": 69.0
+      },
+      "nota": "Cerrada a las 21:45; abre 7:00 (espera_min). eta_min es el de día.",
+      "elegidos": {
+        "bistec de res": "Bistec pulpa negra 0.92 kg",
+        "papa": "Papa blanca x5",
+        "queso azul": "Port Bleu 100 g"
+      },
+      "espera_min": 555
+    },
+    {
+      "tienda": "Walmart (tienda por omisión, sin sesión)",
+      "app": "walmart",
+      "eta_min": 560,
+      "envio": 49,
+      "cuotas": 0,
+      "precios": {
+        "bistec de res": 384.0,
+        "papa": 54.05,
+        "queso azul": 69.0
+      },
+      "nota": "Entrega 'mañana 7am' vista a las 21:40. Envío estimado.",
+      "elegidos": {
+        "bistec de res": "2 charolas de ~750 g",
+        "papa": "Papa blanca 1.15 kg",
+        "queso azul": "Port Bleu 100 g"
+      }
+    },
+    {
+      "tienda": "La Comer Lago Alberto",
+      "app": "lacomer",
+      "eta_min": 720,
+      "envio": 49,
+      "cuotas": 0,
+      "precios": {
+        "bistec de res": 330.28,
+        "papa": 57.38,
+        "queso azul": 58.0
+      },
+      "nota": "Entrega programada (día siguiente). Envío estimado; requiere sesión de Felipe.",
+      "elegidos": {
+        "bistec de res": "Aguayón 0.92 kg",
+        "papa": "Papa russet 1.15 kg",
+        "queso azul": "Danablu 100 g"
+      }
+    }
+  ]
+}

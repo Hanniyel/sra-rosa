@@ -41,9 +41,29 @@ de Uber Eats con `eta_tipica` < 40; sin prisa, agrega Walmart / La Comer / Costc
    sugerida, mira la pantalla de pago de un pedido anterior si no sale), `precios`
    (ingrediente → precio de lo que pedirías) y `sustituciones`.
 
-**Otros sitios** (Walmart súper, La Comer, Chedraui, Costco): aún sin extractor probado.
-Usa la búsqueda del sitio y `get_page_text`; anota igual en `candidatos.json`. Cuando un
-sitio funcione bien, agrega su extractor a `extractores/` y sus notas a `config/tiendas.json`.
+   - Si `estado` dice "Abre a las ...", la tienda está cerrada: pon en `espera_min` los minutos
+     que faltan para que abra (de noche, en urgente casi siempre queda fuera).
+
+**Walmart** (verificado 29/11/2026):
+1. `navigate` a `https://www.walmart.com.mx/search?q=<término>`.
+2. `extractores/walmart_buscar.js` → tarjetas; parsea con `carritos.walmart.parse_tarjeta`.
+   Ignora las que no son el producto (Walmart mezcla patrocinados y cosas parecidas).
+3. La entrega sale en la tarjeta ("Envío, llega mañana 7am"): `carritos.walmart.eta_minutos`.
+4. Sin sesión usa una tienda por omisión; precios y existencias pueden variar. No metas la
+   dirección de Felipe en el sitio sin preguntarle.
+
+**La Comer** (verificado 29/11/2026, sucursal Lago Alberto = 400):
+1. `navigate` a `https://www.lacomer.com.mx/lacomer/#!/item-search/400/<término>/false?p=1&t=0&succId=400&succFmt=100`.
+   Si cae en "Registro", abre la portada, busca una vez con la caja "Busca uno o más
+   productos" y vuelve a la URL.
+2. `extractores/lacomer_buscar.js` → `carritos.lacomer.parse_tarjeta`. "1 kg ... | Kg" = se
+   pide por kilo. Entrega programada (día siguiente); para pagar, Felipe inicia sesión.
+3. Sumesa es del mismo grupo: precios casi iguales a los de Sumesa en Uber.
+
+**Chedraui / Costco**: aún sin extractor. Usa la búsqueda del sitio y `get_page_text`; cuando
+funcione, agrega su extractor a `extractores/` y sus notas a `config/tiendas.json`.
+
+Ejemplo real con 4 tiendas: `casos/2026-11-29-comparacion/candidatos.json`.
 
 Para ahorrar tiempo: busca primero los 3-4 ingredientes más difíciles (carne, quesos
 especiales, verduras raras) en todas las tiendas; los básicos (leche, azúcar, huevo) casi

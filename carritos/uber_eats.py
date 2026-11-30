@@ -24,7 +24,9 @@ def _f(s: str) -> float:
 
 def parse_tarjeta(t: str) -> Optional[dict[str, Any]]:
     partes = [p.strip() for p in t.split("|") if p.strip()]
-    partes = [p for p in partes if p.lower() != "agregar rápido"]
+    partes = [p for p in partes if p.lower() != "agregar rápido" and not re.match(r"^-\s*\d+\s*%$", p)]
+    if partes:  # descuento: "$239.00/kg $268.00" -> se queda el primer precio (el actual)
+        partes[0] = re.sub(r"^(\$[\d,.]+(?:/kg)?(?:\s*\(estimado\))?)\s+\$[\d,.]+.*$", r"\1", partes[0])
     if not partes:
         return None
     m = _PRECIO.match(partes[0])

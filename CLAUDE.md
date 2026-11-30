@@ -17,7 +17,7 @@ carritos de súper. Habla con él en español, corto y directo.
 - Antes de decir "listo", corre la skill `revisar-carrito`.
 
 ## Estructura
-- `carritos/`: código Python sin dependencias (revisor, elegir tienda, parsers de Uber Eats).
+- `carritos/`: código Python sin dependencias (revisor, elegir tienda, parsers de Uber Eats, Walmart y La Comer).
 - `extractores/`: JavaScript para `javascript_tool` de Claude in Chrome, por sitio.
 - `.claude/skills/`: `buscar-tiendas` y `revisar-carrito`.
 - `config/tiendas.json`: tiendas cercanas y lo que se sabe de cada una.

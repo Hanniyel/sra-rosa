@@ -115,3 +115,43 @@ def test_elegir_combina_dos_tiendas_si_falta_algo():
     d["candidatos"][1]["precios"] = {"queso azul": 70}
     r = elegir(d, "urgente")
     assert r["mejor"]["pedidos"] == 2 and not r["mejor"]["faltan"]
+
+
+def test_tarjetas_walmart():
+    from datetime import datetime
+    from carritos.walmart import eta_minutos, parse_tarjeta as pw
+    t = pw("Bistec de Res por kg peso Aproximado por charola 700 a 800 g | Destacado | Agregar | $25600/kg | "
+           "precio actual $256.00/kg | El precio final puede cambiar según el peso | x | Envío, llega mañana 7am | Pickup")
+    assert t["precio_kg"] == 256 and t["peso_por_articulo_kg"] == 0.75 and t["entrega"] == "mañana 7am"
+    m = pw("Bistec De Res Marketside Marinado 500 G | Agregar | $13600 | precio actual $136.00 | Envío, llega mañana 7am")
+    assert m["precio"] == 136
+    e = pw("En el carrito de 50+ personas | Yogurt Oikos 150g | Agregar | $31.00 | precio actual $31.00 | Yogurt Oikos 150g | 5 de 5")
+    assert e["producto"] == "Yogurt Oikos 150g"
+    assert eta_minutos("mañana 7am", datetime(2026, 11, 29, 21, 40)) == 560
+
+
+def test_tarjetas_lacomer():
+    from carritos.lacomer import parse_tarjeta as pl
+    a = pl("Bistec De Aguayon, Res, Selecto |   | 1 kg | $359.00 M.N. | Piezas | Kg")
+    assert a["por_kilo"] and a["precio_kg"] == 359
+    b = pl("Bistec Organico De Res |   | 360 grs | $248.00 M.N. | Piezas")
+    assert b["precio"] == 248 and b["producto"].endswith("(360 g)")
+
+
+def test_tarjeta_uber_con_descuento():
+    t = parse_tarjeta("- 11% | $239.00/kg $268.00 | Milanesa pulpa negra res (a granel)")
+    assert t["precio_kg"] == 239 and t["producto"].startswith("Milanesa")
+
+
+def test_lacomer_marca():
+    from carritos.lacomer import parse_tarjeta as pl
+    q = pl("Queso Tipo Azul Porcionado, Dinamarca, | Danablu  | 100 grs | $58.00 M.N. | Piezas")
+    assert q["producto"] == "Queso Tipo Azul Porcionado, Dinamarca · Danablu (100 g)" and q["precio"] == 58
+
+
+def test_comparacion_real_29_11():
+    d = json.loads((CASO.parent / "2026-11-29-comparacion" / "candidatos.json").read_text())
+    urg = elegir(d, "urgente")["mejor"]
+    nor = elegir(d, "normal")["mejor"]
+    assert "uber-eats" in urg["tiendas"][0] and urg["eta_min"] <= 30
+    assert nor["costo_total"] <= urg["costo_total"]
