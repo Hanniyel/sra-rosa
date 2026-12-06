@@ -1023,6 +1023,12 @@ def app_nube():
     from starlette.responses import JSONResponse, PlainTextResponse
 
     token = os.environ["DESPENSA_TOKEN"]
+    semilla = BASE / "semilla.db"
+    if not DB_PATH.exists() and semilla.exists():
+        import shutil
+
+        DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(semilla, DB_PATH)
     mcp.settings.streamable_http_path = f"/{token}/mcp"
     mcp.settings.host = "0.0.0.0"
     from mcp.server.transport_security import TransportSecuritySettings
