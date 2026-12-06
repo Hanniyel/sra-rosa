@@ -4,6 +4,8 @@
 #   "mcp>=1.9,<2",
 #   "cookidoo-api>=0.19",
 #   "python-dotenv>=1.0",
+#   "uvicorn>=0.30",
+#   "tzdata",
 # ]
 # ///
 """Despensa: inventario de cocina + recomendaciones de recetas de Cookidoo.
@@ -41,7 +43,13 @@ mcp = FastMCP(
         "Cookidoo con lo que hay. Al registrar compras, convierte cada producto a un "
         "nombre genérico de ingrediente en español (p. ej. 'Pechuga de pollo Bachoco 1 kg' "
         "-> nombre='pechuga de pollo', producto='Pechuga de pollo Bachoco 1 kg'). "
-        "No agregues a la despensa artículos que no son comida (limpieza, higiene)."
+        "No agregues a la despensa artículos que no son comida (limpieza, higiene). "
+        "La despensa la comparten Felipe y Amanda. Si ver_despensa dice que hay correos "
+        "de compra pendientes, léelos con correos_pendientes, registra cada pedido con "
+        "registrar_compra (referencia = número de pedido) y márcalos con marcar_correo. "
+        "Las notas privadas de la casa (dirección, cuentas, navegadores, familia, menú de la semana) "
+        "viven aquí y no en el repo público: léelas con leer_notas al empezar una tarea de cocina o "
+        "compras, y guarda lo nuevo que el otro deba saber con guardar_nota."
     ),
 )
 
@@ -85,6 +93,21 @@ CREATE TABLE IF NOT EXISTS cocinadas (
   deltas_json TEXT NOT NULL,
   creado TEXT NOT NULL,
   PRIMARY KEY (receta_id, fecha)
+);
+CREATE TABLE IF NOT EXISTS notas (
+  tema TEXT PRIMARY KEY,
+  texto TEXT NOT NULL,
+  autor TEXT,
+  actualizado TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS correos (
+  id INTEGER PRIMARY KEY,
+  recibido TEXT NOT NULL,
+  de TEXT,
+  asunto TEXT,
+  texto TEXT,
+  estado TEXT NOT NULL DEFAULT 'pendiente',
+  nota TEXT
 );
 CREATE TABLE IF NOT EXISTS recetas_cache (
   id TEXT PRIMARY KEY,
@@ -312,7 +335,11 @@ def ver_despensa(categoria: Optional[str] = None, incluir_agotados: bool = False
             pronto.append(f"{r['nombre']} ({r['caducidad']})")
     basicos = [b["nombre"] for b in con.execute("SELECT nombre FROM basicos ORDER BY nombre")]
     total = sum(len(v) for v in grupos.values())
-    return {"total": total, "por_categoria": grupos, "caduca_pronto": pronto, "basicos_siempre_en_casa": basicos}
+    pend = con.execute("SELECT COUNT(*) FROM correos WHERE estado='pendiente'").fetchone()[0]
+    out = {"total": total, "por_categoria": grupos, "caduca_pronto": pronto, "basicos_siempre_en_casa": basicos}
+    if pend:
+        out["correos_de_compra_pendientes"] = pend
+    return out
 
 
 @mcp.tool()
@@ -872,5 +899,156 @@ async def descontar_plan_de_hoy(fecha: Optional[str] = None) -> dict:
     return {"bandeja": importar_bandeja(), "plan": await descontar_plan(dia)}
 
 
+# ---------------------------------------------------------------------------
+# Notas privadas de la casa (lo que no va en el repo público)
+# ---------------------------------------------------------------------------
+
+
+@mcp.tool()
+def leer_notas(tema: Optional[str] = None) -> dict:
+    """Notas privadas de la casa, compartidas entre el Claude de Felipe y el de Amanda
+    (dirección, cuentas y navegadores para compras, familia, tiendas, menú de la semana).
+    Sin tema devuelve todas."""
+    con = db()
+    if tema:
+        r = con.execute("SELECT * FROM notas WHERE tema=?", (tema,)).fetchone()
+        return dict(r) if r else {"ok": False, "temas": [x[0] for x in con.execute("SELECT tema FROM notas")]}
+    return {r["tema"]: {"texto": r["texto"], "actualizado": r["actualizado"], "autor": r["autor"]}
+            for r in con.execute("SELECT * FROM notas ORDER BY tema")}
+
+
+@mcp.tool()
+def guardar_nota(tema: str, texto: str, autor: Optional[str] = None) -> dict:
+    """Crea o reemplaza una nota privada de la casa (texto completo del tema). Lee la nota antes
+    para no perder lo que ya decía. Temas de ejemplo: casa, compras, menu-semana, tiendas."""
+    con = db()
+    con.execute(
+        "INSERT INTO notas VALUES (?, ?, ?, ?) ON CONFLICT(tema) DO UPDATE SET texto=excluded.texto, "
+        "autor=excluded.autor, actualizado=excluded.actualizado",
+        (tema.strip().lower(), texto, autor, ahora()),
+    )
+    con.commit()
+    return {"ok": True, "tema": tema.strip().lower()}
+
+
+# ---------------------------------------------------------------------------
+# Correos de compra (pedidos reenviados al buzón de la despensa)
+# ---------------------------------------------------------------------------
+
+
+def _texto_correo(html: str) -> str:
+    html = re.sub(r"(?is)<(script|style|head).*?</\1>", " ", html)
+    html = re.sub(r"(?i)<br\s*/?>|</(p|div|tr|li|h\d|table)>", "\n", html)
+    html = re.sub(r"(?i)</t[dh]>", " \t ", html)
+    txt = re.sub(r"<[^>]+>", " ", html)
+    import html as _h
+    txt = _h.unescape(txt)
+    txt = re.sub(r"[ \t ‌]+", " ", txt)
+    return re.sub(r"\n\s*\n+", "\n", txt).strip()
+
+
+def guardar_correo(de: str, asunto: str, texto: str, html: str = "") -> int:
+    cuerpo = texto.strip() if texto and len(texto.strip()) > 200 else _texto_correo(html or texto or "")
+    con = db()
+    cur = con.execute(
+        "INSERT INTO correos (recibido, de, asunto, texto) VALUES (?, ?, ?, ?)",
+        (ahora(), de, asunto, cuerpo[:60000]),
+    )
+    con.commit()
+    return cur.lastrowid
+
+
+@mcp.tool()
+def correos_pendientes(limite: int = 5) -> list[dict]:
+    """Correos de pedidos (Uber Eats, Walmart, etc.) que llegaron al buzón de la despensa y aún no se registran.
+    Para cada uno: extrae tienda, fecha, número de pedido, total y artículos de comida, llama a
+    registrar_compra y luego marcar_correo(id, 'registrado'). Si no es un pedido de comida, márcalo 'ignorado'.
+    Si es un código de verificación (p. ej. de reenvío de Gmail), dáselo a la persona."""
+    con = db()
+    rows = con.execute(
+        "SELECT id, recibido, de, asunto, texto FROM correos WHERE estado='pendiente' ORDER BY id LIMIT ?",
+        (limite,),
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
+@mcp.tool()
+def marcar_correo(id: int, estado: str = "registrado", nota: Optional[str] = None) -> dict:
+    """Marca un correo de compra como 'registrado', 'ignorado' o 'pendiente'."""
+    con = db()
+    n = con.execute("UPDATE correos SET estado=?, nota=? WHERE id=?", (estado, nota, id)).rowcount
+    con.commit()
+    return {"ok": bool(n)}
+
+
+# ---------------------------------------------------------------------------
+# Modo nube (HTTP): un solo servidor que usan Felipe y Amanda desde Claude
+# ---------------------------------------------------------------------------
+# DESPENSA_TOKEN: secreto que va en la URL del conector: https://<app>/<token>/mcp
+# Correo entrante (webhook de Postmark): POST https://<app>/<token>/correo
+
+
+def _tarea_nocturna() -> None:
+    """Hilo: a las 22:30 hora de CDMX corre auto.py (bandeja + descontar plan de Cookidoo)."""
+    import subprocess
+    import sys
+    import threading
+    import time
+    from zoneinfo import ZoneInfo
+
+    tz = ZoneInfo(os.getenv("DESPENSA_TZ", "America/Mexico_City"))
+    hh, mm = (int(x) for x in os.getenv("DESPENSA_HORA_NOCHE", "22:30").split(":"))
+
+    def bucle():
+        while True:
+            now = datetime.now(tz)
+            nxt = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+            if nxt <= now:
+                nxt += timedelta(days=1)
+            time.sleep((nxt - now).total_seconds())
+            try:
+                r = subprocess.run(
+                    [sys.executable, str(BASE / "auto.py"), datetime.now(tz).date().isoformat()],
+                    capture_output=True, text=True, timeout=600,
+                )
+                print("tarea nocturna:", r.stdout.strip(), r.stderr.strip()[-2000:], flush=True)
+            except Exception as e:  # noqa: BLE001
+                print("tarea nocturna falló:", e, flush=True)
+
+    threading.Thread(target=bucle, daemon=True).start()
+
+
+def app_nube():
+    from starlette.requests import Request
+    from starlette.responses import JSONResponse, PlainTextResponse
+
+    token = os.environ["DESPENSA_TOKEN"]
+    mcp.settings.streamable_http_path = f"/{token}/mcp"
+    mcp.settings.host = "0.0.0.0"
+    from mcp.server.transport_security import TransportSecuritySettings
+
+    # Es un servidor público: lo protege el token secreto en la ruta, no el Host.
+    mcp.settings.transport_security = TransportSecuritySettings(enable_dns_rebinding_protection=False)
+
+    @mcp.custom_route(f"/{token}/correo", methods=["POST"])
+    async def correo(request: Request):
+        d = await request.json()
+        i = guardar_correo(d.get("From", ""), d.get("Subject", ""), d.get("TextBody", ""), d.get("HtmlBody", ""))
+        return JSONResponse({"ok": True, "id": i})
+
+    @mcp.custom_route("/salud", methods=["GET"])
+    async def salud(_: Request):
+        return PlainTextResponse("ok")
+
+    return mcp.streamable_http_app()
+
+
 if __name__ == "__main__":
-    mcp.run()
+    if os.getenv("DESPENSA_TOKEN"):
+        import uvicorn
+
+        _tarea_nocturna()
+        uvicorn.run(app_nube(), host="0.0.0.0", port=int(os.getenv("PORT", "8080")), proxy_headers=True,
+                    forwarded_allow_ips="*")
+    else:
+        mcp.run()
