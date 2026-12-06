@@ -4,7 +4,7 @@
 # (más las notas privadas de notas-privadas.json, si existe). Después solo actualiza el código.
 set -euo pipefail
 cd "$(dirname "$0")"
-FLY="${FLY:-$HOME/.fly/bin/flyctl}"
+FLY="${FLY:-$(command -v flyctl || command -v fly || echo "$HOME/.fly/bin/flyctl")}"
 [ -x "$FLY" ] || curl -L https://fly.io/install.sh | sh
 APP=$(sed -n 's/^app = "\(.*\)"/\1/p' fly.toml)
 REGION=$(sed -n 's/^primary_region = "\(.*\)"/\1/p' fly.toml)
